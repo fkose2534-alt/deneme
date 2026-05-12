@@ -1,0 +1,135 @@
+heating_system:
+  name: "Sıcak Su Hazırlık Sistemi"
+  description: "Tichelmann Sistemi ile Dengeli Dönüş Hatlı Sıcak Su Hazırlık"
+  version: "1.0"
+
+cold_water_intake:
+  source: "ŞEBEKE SOĞUK SU"
+  components:
+    - type: "Filtre"
+      name: "Su Filtresi"
+      function: "İçme suyunun kirli partiküllerden arındırılması"
+    - type: "Basınç Düşürücü"
+      name: "Basınç Regülatörü"
+      function: "Gelen şebekesinin basıncını optimal seviyeye düşürme"
+    - type: "Check Valve"
+      name: "Geri Akışı Önleme Valf"
+      function: "Suyun ters yönde akışını engelleme"
+
+feed_pump:
+  name: "Besleme Pompası"
+  type: "Sirküler Pompa"
+  function: "Soğuk suyu basınçlandırarak eşanjöre pompalamak"
+  circulation_return: "Sirkülasyon dönüşünden beslenme (RES)"
+
+heat_exchanger:
+  name: "Plakali Eşanjör"
+  symbol: "E"
+  type: "Plate Heat Exchanger"
+  function: "Isıtma ortamından sıcaklığı soğuk suya transfer etme"
+  input: "Soğuk Su (Besleme Pompasından)"
+  output: "Isınan Su (Ana Besleme Hattına)"
+  color: "f96"
+
+main_feed_line:
+  name: "ANA BESLEME HATTI"
+  function: "Isıtılmış suyu tüm tanklara dağıtma"
+  distribution:
+    - tank_id: 1
+      capacity: "1000L"
+      description: "Tank 1"
+    - tank_id: 2
+      capacity: "1000L"
+      description: "Tank 2"
+    - tank_id: 3
+      capacity: "1000L"
+      description: "Tank 3"
+    - tank_id: 4
+      capacity: "1000L"
+      description: "Tank 4"
+
+storage_tanks:
+  total_capacity: "4000L"
+  tanks:
+    - id: 1
+      name: "TANK 1"
+      capacity: "1000L"
+      color: "3498db"
+    - id: 2
+      name: "TANK 2"
+      capacity: "1000L"
+      color: "3498db"
+    - id: 3
+      name: "TANK 3"
+      capacity: "1000L"
+      color: "3498db"
+    - id: 4
+      name: "TANK 4"
+      capacity: "1000L"
+      color: "3498db"
+
+return_system:
+  name: "Tichelmann Dengeli Geri Dönüş Sistemi"
+  description: "Eşit dönüş hatları sağlayan sistem"
+  flow_path:
+    - step: 1
+      from: "Tank 4"
+      to: "Toplama Noktası 4"
+      distance: "En Kısa Dönüş"
+      order: 1
+    - step: 2
+      from: "Tank 3"
+      to: "Toplama Noktası 3"
+      distance: "Orta Dönüş"
+      order: 2
+    - step: 3
+      from: "Tank 2"
+      to: "Toplama Noktası 2"
+      distance: "Uzun Dönüş"
+      order: 3
+    - step: 4
+      from: "Tank 1"
+      to: "Toplama Noktası 1"
+      distance: "En Uzun Dönüş"
+      order: 4
+    - step: 5
+      from: "Toplama Noktası 1"
+      to: "SICAK SU DAĞITIM"
+      description: "Dönen su ana hatta"
+
+hot_water_distribution:
+  name: "SICAK SU DAĞITIM"
+  color: "e74c3c"
+  function: "Dengeleyen geri dönüş sistemi ile sıcak suyu dağıtma"
+
+safety_and_monitoring:
+  components:
+    - type: "Air Purge"
+      name: "Hava Atma / Purjör"
+      function: "Sistemdeki hava ceplerini çıkartma"
+      connected_to: "Sıcak Su Dağıtım"
+    - type: "Pressure Monitoring"
+      name: "Basınç İzleme / Manometre"
+      function: "Sistem basıncını ölçme ve takip etme"
+      connected_to: "Sıcak Su Dağıtım"
+
+circulation:
+  name: "SİRKÜLASYON DÖNÜŞ"
+  source: "Geri dönen su"
+  destination: "Besleme Pompası (P1)"
+  function: "Sıcak su kaybını azaltmak ve sistem tarafından dönüş hızlandırmak"
+  connection_type: "dotted"
+
+system_characteristics:
+  total_volume: "4000L"
+  system_type: "Tichelmann Dengeli Dönüş"
+  advantages:
+    - "Eşit dönüş hat uzunlukları"
+    - "Uniform sıcaklık dağılımı"
+    - "Balansız akışları önleme"
+    - "Verimli sirkülasyon"
+  applications:
+    - "Büyük bina tesisatları"
+    - "Otel sistemleri"
+    - "Hastane sıcak su sistemleri"
+    - "Endüstriyel uygulamalar"
